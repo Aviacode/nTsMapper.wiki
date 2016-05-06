@@ -9,9 +9,9 @@ The simplest way to get nTsMapper integrated with your application is to create 
 
 ```xml
 <Target Name="BeforeBuild" Inputs="$(ProjectDir)..\WebAPI\bin\WebApi.dll" Outputs="$(ProjectDir)Api\WebApi.Server.ts">    
-    <Message Text="Running nTsMapper to create WebApi.Server.ts file." />
+  <Message Text="Running nTsMapper to create WebApi.Server.ts file." />
     <Exec Command="$(ProjectDir)..\Packages\nTsMapper.1.0.5969.26876\lib\net45\nTsMapper.exe -assemblyPath &quot;$(ProjectDir)..\WebApi\bin\WebApi.dll&quot; -outputfilename &quot;$(ProjectDir)Api\WebApi.Server.ts&quot;" />
-  </Target>
+</Target>
 ```
 
 In this example the WebUI project will need to have a dependency on the WebAPI project so that WebAPI will be built first.  Additionally, the WebUI project shoudl be configured to compile TypeScript files to JavaScript files and the \Api\WebApi.Server.js file will need to be included client side in accordance with your established patterns.
